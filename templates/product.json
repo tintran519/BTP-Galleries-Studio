@@ -1,0 +1,176 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "vendor": {
+          "type": "text",
+          "settings": {
+            "text": "{{ product.vendor }}",
+            "text_style": "uppercase"
+          }
+        },
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button",
+            "swatch_shape": "circle"
+          }
+        },
+        "quantity_selector": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": true,
+            "show_gift_card_recipient": true
+          }
+        },
+        "share": {
+          "type": "share",
+          "settings": {
+            "share_label": "Share"
+          }
+        },
+        "description": {
+          "type": "description",
+          "settings": {}
+        },
+        "custom_liquid_zXMEkd": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": ""
+          }
+        }
+      },
+      "block_order": [
+        "vendor",
+        "title",
+        "price",
+        "variant_picker",
+        "quantity_selector",
+        "buy_buttons",
+        "share",
+        "description",
+        "custom_liquid_zXMEkd"
+      ],
+      "settings": {
+        "enable_sticky_info": true,
+        "color_scheme": "scheme-1",
+        "media_size": "medium",
+        "constrain_to_viewport": true,
+        "media_fit": "cover",
+        "gallery_layout": "thumbnail_slider",
+        "mobile_thumbnails": "hide",
+        "media_position": "left",
+        "image_zoom": "lightbox",
+        "hide_variants": true,
+        "enable_video_looping": false,
+        "padding_top": 40,
+        "padding_bottom": 0
+      }
+    },
+    "related-products": {
+      "type": "related-products",
+      "disabled": true,
+      "settings": {
+        "heading": "You may also like",
+        "heading_size": "h1",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "columns_mobile": "2",
+        "color_scheme": "scheme-1",
+        "image_ratio": "portrait",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "17712734175c777e29": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_25851b2_qDnp9f": {
+          "type": "ai_gen_block_25851b2",
+          "settings": {
+            "title": "Size guide",
+            "description": "Print size and framed dimensions",
+            "column_1_header": "Size",
+            "column_2_header": "Print size",
+            "column_3_header": "Matte & frame size",
+            "show_row_1": true,
+            "row_1_col_1": "Small",
+            "row_1_col_2": "12 x 18",
+            "row_1_col_3": "16 x 22",
+            "show_row_2": true,
+            "row_2_col_1": "Medium",
+            "row_2_col_2": "16 x 24",
+            "row_2_col_3": "22 x 28",
+            "show_row_3": true,
+            "row_3_col_1": "Large",
+            "row_3_col_2": "24 x 36",
+            "row_3_col_3": "28 x 40",
+            "show_row_4": false,
+            "row_4_col_1": "",
+            "row_4_col_2": "",
+            "row_4_col_3": "",
+            "show_row_5": false,
+            "row_5_col_1": "",
+            "row_5_col_2": "",
+            "row_5_col_3": "",
+            "desktop_width_percent": 100,
+            "padding": 20,
+            "spacing": 20,
+            "text_alignment": "left",
+            "background_color": "#fcfcfc",
+            "text_color": "#000000",
+            "header_background": "#ebeced",
+            "header_text_color": "#000000",
+            "row_background": "#fcfcfc",
+            "row_alternate_background": "#f8f8f8",
+            "border_color": "#e0e0e0",
+            "title_size": 24,
+            "description_size": 14,
+            "header_size": 14,
+            "cell_size": 14,
+            "border_radius": 4,
+            "table_border_radius": 4,
+            "table_border_width": 1,
+            "cell_padding": 16
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_25851b2_qDnp9f"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "main",
+    "related-products",
+    "17712734175c777e29"
+  ]
+}

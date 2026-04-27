@@ -1,0 +1,536 @@
+{% doc %}
+  @prompt
+    i need to add a size guide like house of spoils to show the the website should also show what size the matte and frame will be
+    
+    12x18 - 16X22
+    16x24 - 22X28 
+    24x36 - 28X40, on the left add an extra column size show size 
+    Small 
+    Medium
+    Large
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-size-guide-{{ ai_gen_id }} {
+    display: block;
+    width: {{ block.settings.desktop_width_percent }}%;
+    max-width: 100%;
+    padding: {{ block.settings.padding }}px;
+    background-color: {{ block.settings.background_color }};
+    border-radius: {{ block.settings.border_radius }}px;
+  }
+
+  .ai-size-guide-header-{{ ai_gen_id }} {
+    margin-bottom: {{ block.settings.spacing }}px;
+  }
+
+  .ai-size-guide-title-{{ ai_gen_id }} {
+    font-size: {{ block.settings.title_size }}px;
+    color: {{ block.settings.text_color }};
+    margin: 0 0 {{ block.settings.spacing | divided_by: 2 }}px;
+    font-weight: 600;
+  }
+
+  .ai-size-guide-description-{{ ai_gen_id }} {
+    font-size: {{ block.settings.description_size }}px;
+    color: {{ block.settings.text_color }};
+    margin: 0;
+    opacity: 0.8;
+  }
+
+  .ai-size-guide-table-{{ ai_gen_id }} {
+    width: 100%;
+    border-collapse: collapse;
+    border: {{ block.settings.table_border_width }}px solid {{ block.settings.border_color }};
+    border-radius: {{ block.settings.table_border_radius }}px;
+    overflow: hidden;
+  }
+
+  .ai-size-guide-table-{{ ai_gen_id }} thead {
+    background-color: {{ block.settings.header_background }};
+  }
+
+  .ai-size-guide-table-{{ ai_gen_id }} th {
+    padding: {{ block.settings.cell_padding }}px;
+    text-align: {{ block.settings.text_alignment }};
+    font-size: {{ block.settings.header_size }}px;
+    color: {{ block.settings.header_text_color }};
+    font-weight: 600;
+    border-bottom: {{ block.settings.table_border_width }}px solid {{ block.settings.border_color }};
+  }
+
+  .ai-size-guide-table-{{ ai_gen_id }} td {
+    padding: {{ block.settings.cell_padding }}px;
+    text-align: {{ block.settings.text_alignment }};
+    font-size: {{ block.settings.cell_size }}px;
+    color: {{ block.settings.text_color }};
+    border-bottom: {{ block.settings.table_border_width }}px solid {{ block.settings.border_color }};
+  }
+
+  .ai-size-guide-table-{{ ai_gen_id }} tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  .ai-size-guide-table-{{ ai_gen_id }} tbody tr:nth-child(even) {
+    background-color: {{ block.settings.row_alternate_background }};
+  }
+
+  .ai-size-guide-table-{{ ai_gen_id }} tbody tr:nth-child(odd) {
+    background-color: {{ block.settings.row_background }};
+  }
+
+  @media screen and (max-width: 749px) {
+    .ai-size-guide-table-{{ ai_gen_id }} th,
+    .ai-size-guide-table-{{ ai_gen_id }} td {
+      padding: {{ block.settings.cell_padding | times: 0.7 }}px;
+      font-size: {{ block.settings.cell_size | times: 0.9 }}px;
+    }
+
+    .ai-size-guide-table-{{ ai_gen_id }} th {
+      font-size: {{ block.settings.header_size | times: 0.9 }}px;
+    }
+
+    .ai-size-guide-title-{{ ai_gen_id }} {
+      font-size: {{ block.settings.title_size | times: 0.85 }}px;
+    }
+
+    .ai-size-guide-description-{{ ai_gen_id }} {
+      font-size: {{ block.settings.description_size | times: 0.9 }}px;
+    }
+  }
+{% endstyle %}
+
+<div class="ai-size-guide-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  {% if block.settings.title != blank or block.settings.description != blank %}
+    <div class="ai-size-guide-header-{{ ai_gen_id }}">
+      {% if block.settings.title != blank %}
+        <h3 class="ai-size-guide-title-{{ ai_gen_id }}">{{ block.settings.title }}</h3>
+      {% endif %}
+      {% if block.settings.description != blank %}
+        <div class="ai-size-guide-description-{{ ai_gen_id }}">{{ block.settings.description }}</div>
+      {% endif %}
+    </div>
+  {% endif %}
+
+  <table class="ai-size-guide-table-{{ ai_gen_id }}">
+    <thead>
+      <tr>
+        <th>{{ block.settings.column_1_header }}</th>
+        <th>{{ block.settings.column_2_header }}</th>
+        <th>{{ block.settings.column_3_header }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% if block.settings.show_row_1 %}
+        <tr>
+          <td>{{ block.settings.row_1_col_1 }}</td>
+          <td>{{ block.settings.row_1_col_2 }}</td>
+          <td>{{ block.settings.row_1_col_3 }}</td>
+        </tr>
+      {% endif %}
+      {% if block.settings.show_row_2 %}
+        <tr>
+          <td>{{ block.settings.row_2_col_1 }}</td>
+          <td>{{ block.settings.row_2_col_2 }}</td>
+          <td>{{ block.settings.row_2_col_3 }}</td>
+        </tr>
+      {% endif %}
+      {% if block.settings.show_row_3 %}
+        <tr>
+          <td>{{ block.settings.row_3_col_1 }}</td>
+          <td>{{ block.settings.row_3_col_2 }}</td>
+          <td>{{ block.settings.row_3_col_3 }}</td>
+        </tr>
+      {% endif %}
+      {% if block.settings.show_row_4 %}
+        <tr>
+          <td>{{ block.settings.row_4_col_1 }}</td>
+          <td>{{ block.settings.row_4_col_2 }}</td>
+          <td>{{ block.settings.row_4_col_3 }}</td>
+        </tr>
+      {% endif %}
+      {% if block.settings.show_row_5 %}
+        <tr>
+          <td>{{ block.settings.row_5_col_1 }}</td>
+          <td>{{ block.settings.row_5_col_2 }}</td>
+          <td>{{ block.settings.row_5_col_3 }}</td>
+        </tr>
+      {% endif %}
+    </tbody>
+  </table>
+</div>
+
+{% schema %}
+{
+  "name": "Size guide",
+  "tag": null,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "title",
+      "label": "Title",
+      "default": "Size guide"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "Print size and framed dimensions"
+    },
+    {
+      "type": "header",
+      "content": "Table headers"
+    },
+    {
+      "type": "text",
+      "id": "column_1_header",
+      "label": "Column 1 header",
+      "default": "Size"
+    },
+    {
+      "type": "text",
+      "id": "column_2_header",
+      "label": "Column 2 header",
+      "default": "Print size"
+    },
+    {
+      "type": "text",
+      "id": "column_3_header",
+      "label": "Column 3 header",
+      "default": "Matte & frame size"
+    },
+    {
+      "type": "header",
+      "content": "Row 1"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_row_1",
+      "label": "Show row 1",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "row_1_col_1",
+      "label": "Size",
+      "default": "Small"
+    },
+    {
+      "type": "text",
+      "id": "row_1_col_2",
+      "label": "Print size",
+      "default": "12 x 18"
+    },
+    {
+      "type": "text",
+      "id": "row_1_col_3",
+      "label": "Matte & frame size",
+      "default": "16 x 22"
+    },
+    {
+      "type": "header",
+      "content": "Row 2"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_row_2",
+      "label": "Show row 2",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "row_2_col_1",
+      "label": "Size",
+      "default": "Medium"
+    },
+    {
+      "type": "text",
+      "id": "row_2_col_2",
+      "label": "Print size",
+      "default": "16 x 24"
+    },
+    {
+      "type": "text",
+      "id": "row_2_col_3",
+      "label": "Matte & frame size",
+      "default": "22 x 28"
+    },
+    {
+      "type": "header",
+      "content": "Row 3"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_row_3",
+      "label": "Show row 3",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "row_3_col_1",
+      "label": "Size",
+      "default": "Large"
+    },
+    {
+      "type": "text",
+      "id": "row_3_col_2",
+      "label": "Print size",
+      "default": "24 x 36"
+    },
+    {
+      "type": "text",
+      "id": "row_3_col_3",
+      "label": "Matte & frame size",
+      "default": "28 x 40"
+    },
+    {
+      "type": "header",
+      "content": "Row 4"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_row_4",
+      "label": "Show row 4",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "row_4_col_1",
+      "label": "Size"
+    },
+    {
+      "type": "text",
+      "id": "row_4_col_2",
+      "label": "Print size"
+    },
+    {
+      "type": "text",
+      "id": "row_4_col_3",
+      "label": "Matte & frame size"
+    },
+    {
+      "type": "header",
+      "content": "Row 5"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_row_5",
+      "label": "Show row 5",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "row_5_col_1",
+      "label": "Size"
+    },
+    {
+      "type": "text",
+      "id": "row_5_col_2",
+      "label": "Print size"
+    },
+    {
+      "type": "text",
+      "id": "row_5_col_3",
+      "label": "Matte & frame size"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "desktop_width_percent",
+      "label": "Desktop width",
+      "min": 50,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "padding",
+      "label": "Padding",
+      "min": 0,
+      "max": 60,
+      "step": 5,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "spacing",
+      "label": "Spacing",
+      "min": 10,
+      "max": 50,
+      "step": 5,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "label": "Text alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background",
+      "default": "#fcfcfc"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "header_background",
+      "label": "Header background",
+      "default": "#ebeced"
+    },
+    {
+      "type": "color",
+      "id": "header_text_color",
+      "label": "Header text",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "row_background",
+      "label": "Row background",
+      "default": "#fcfcfc"
+    },
+    {
+      "type": "color",
+      "id": "row_alternate_background",
+      "label": "Alternate row background",
+      "default": "#f8f8f8"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Border",
+      "default": "#e0e0e0"
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "range",
+      "id": "title_size",
+      "label": "Title size",
+      "min": 14,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "description_size",
+      "label": "Description size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "header_size",
+      "label": "Header size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "cell_size",
+      "label": "Cell size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "header",
+      "content": "Table style"
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "label": "Border radius",
+      "min": 0,
+      "max": 20,
+      "step": 2,
+      "unit": "px",
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "table_border_radius",
+      "label": "Table border radius",
+      "min": 0,
+      "max": 20,
+      "step": 2,
+      "unit": "px",
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "table_border_width",
+      "label": "Table border width",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "unit": "px",
+      "default": 1
+    },
+    {
+      "type": "range",
+      "id": "cell_padding",
+      "label": "Cell padding",
+      "min": 8,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "default": 16
+    }
+  ],
+  "presets": [
+    {
+      "name": "Size guide"
+    }
+  ]
+}
+{% endschema %}
