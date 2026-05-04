@@ -40,18 +40,99 @@
   elsif section.settings.media_size == 'small'
     assign media_width = 0.45
   endif
--%}
 
+  assign product_frame_overlay_option = nil
+  unless product.has_only_default_variant
+    for option in product.options_with_values
+      assign opt_name_down = option.name | downcase
+      if opt_name_down contains 'frame'
+        assign product_frame_overlay_option = option
+        break
+      endif
+    endfor
+  endunless
+
+  assign product_frame_overlay_initial_src = ''
+  assign product_size_option_position = nil
+  assign initial_frame_encapsulate = false
+  if product_frame_overlay_option
+    assign fr_opt_idx = product_frame_overlay_option.position | minus: 1
+    assign initial_opt_value = product.selected_or_first_available_variant.options[fr_opt_idx]
+    if initial_opt_value != blank
+      assign ivd = initial_opt_value | downcase | strip
+      unless ivd == 'none' or ivd contains 'no frame' or ivd contains 'without frame'
+        assign initial_frame_encapsulate = true
+      endunless
+    endif
+  endif
+  unless product.has_only_default_variant
+    for option in product.options_with_values
+      assign _opt_down = option.name | downcase
+      if _opt_down contains 'size' or _opt_down contains 'dimension' or _opt_down contains 'format'
+        assign product_size_option_position = option.position
+        break
+      endif
+    endfor
+  endunless
+-%}
+{%- if product_frame_overlay_option -%}
+  {%- capture initial_overlay_file -%}
+    {%- render 'frame-overlay-filename', value: initial_opt_value -%}
+  {%- endcapture -%}
+  {%- assign initial_overlay_file = initial_overlay_file | strip -%}
+  {%- if initial_overlay_file != blank -%}
+    {%- assign product_frame_overlay_initial_src = initial_overlay_file | asset_url -%}
+  {%- endif -%}
+  {{ 'product-frame-overlay.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'product-frame-overlay.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+
+{%- liquid
+  assign media_gallery_class = ''
+  if section.settings.enable_sticky_info
+    assign media_gallery_class = 'product__column-sticky'
+  endif
+  if product_frame_overlay_option and initial_frame_encapsulate
+    if media_gallery_class != blank
+      assign media_gallery_class = media_gallery_class | append: ' '
+    endif
+    assign media_gallery_class = media_gallery_class | append: 'media-gallery--frame-inset'
+  endif
+-%}
 <media-gallery
   id="MediaGallery-{{ section.id }}"
   role="region"
-  {% if section.settings.enable_sticky_info %}
-    class="product__column-sticky"
+  {% if media_gallery_class != blank %}
+    class="{{ media_gallery_class | strip }}"
   {% endif %}
   aria-label="{{ 'products.product.media.gallery_viewer' | t }}"
   data-desktop-layout="{{ section.settings.gallery_layout }}"
+  {% if product_frame_overlay_option %}
+    data-frame-option-position="{{ product_frame_overlay_option.position }}"
+  {% endif %}
+  {% if product_size_option_position %}
+    data-size-option-position="{{ product_size_option_position }}"
+  {% endif %}
 >
   <div id="GalleryStatus-{{ section.id }}" class="visually-hidden" role="status"></div>
+  {%- if product_frame_overlay_option -%}
+    <script type="application/json" data-product-frame-overlay-urls>
+      {
+      {%- assign overlay_json_first = true -%}
+      {%- for value in product_frame_overlay_option.values -%}
+        {%- capture overlay_file -%}
+          {%- render 'frame-overlay-filename', value: value -%}
+        {%- endcapture -%}
+        {%- assign overlay_file = overlay_file | strip -%}
+        {%- if overlay_file != blank -%}
+          {%- unless overlay_json_first -%},{%- endunless -%}
+          {{ value | json }}: {{ overlay_file | asset_url | json }}
+          {%- assign overlay_json_first = false -%}
+        {%- endif -%}
+      {%- endfor -%}
+      }
+    </script>
+  {%- endif -%}
   <slider-component id="GalleryViewer-{{ section.id }}" class="slider-mobile-gutter">
     <a class="skip-to-content-link button visually-hidden quick-add-hidden" href="#ProductInfo-{{ section.id }}">
       {{ 'accessibility.skip_to_product_info' | t }}
@@ -82,6 +163,16 @@
             media_fit: section.settings.media_fit,
             constrain_to_viewport: section.settings.constrain_to_viewport,
             lazy_load: false
+          %}
+          {%- liquid
+            assign show_frame_overlay = false
+            if product_frame_overlay_option and featured_media.media_type == 'image'
+              assign show_frame_overlay = true
+            endif
+          -%}
+          {% render 'product-frame-overlay-stack',
+            show: show_frame_overlay,
+            initial_src: product_frame_overlay_initial_src
           %}
         </li>
       {%- endif -%}
@@ -120,6 +211,16 @@
               media_fit: section.settings.media_fit,
               constrain_to_viewport: section.settings.constrain_to_viewport,
               lazy_load: lazy_load
+            %}
+            {%- liquid
+              assign show_frame_overlay = false
+              if product_frame_overlay_option and media.media_type == 'image'
+                assign show_frame_overlay = true
+              endif
+            -%}
+            {% render 'product-frame-overlay-stack',
+              show: show_frame_overlay,
+              initial_src: product_frame_overlay_initial_src
             %}
           </li>
         {%- endunless -%}

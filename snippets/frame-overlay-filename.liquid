@@ -1,0 +1,28 @@
+{% comment %}
+  Prints a theme asset filename for a frame variant value, or nothing if unknown.
+  Accepts: value {String}
+{% endcomment %}
+{%- assign v = value | strip -%}
+{%- case v -%}
+  {%- when 'White' -%}
+    frame-overlay-white.png
+  {%- when 'Black' -%}
+    frame-overlay-black.png
+  {%- when 'Wood' -%}
+    frame-overlay-wood.png
+  {%- when 'Natural Wood' -%}
+    frame-overlay-wood.png
+  {%- when 'No Frame' -%}
+    frame-overlay-no-frame.png
+  {%- else -%}
+    {%- assign val_down = v | downcase -%}
+    {%- if val_down contains 'no frame' or val_down contains 'without frame' or val_down == 'none' -%}
+      frame-overlay-no-frame.png
+    {%- elsif val_down contains 'wood' -%}
+      frame-overlay-wood.png
+    {%- elsif val_down contains 'white' -%}
+      frame-overlay-white.png
+    {%- elsif val_down contains 'black' -%}
+      frame-overlay-black.png
+    {%- endif -%}
+{%- endcase -%}

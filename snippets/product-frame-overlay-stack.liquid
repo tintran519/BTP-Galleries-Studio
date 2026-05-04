@@ -1,0 +1,23 @@
+{% comment %}
+  Accepts:
+  - show: {Boolean} render overlay stack
+  - initial_src: {String} full asset URL for first paint (optional)
+{% endcomment %}
+{%- if show -%}
+  <div
+    class="product__frame-overlay-stack{% if initial_src == blank %} is-hidden{% endif %}"
+    aria-hidden="true"
+  >
+    <img
+      class="product__frame-overlay-img"
+      width="1600"
+      height="2400"
+      {% if initial_src != blank %}
+        src="{{ initial_src }}"
+      {% endif %}
+      alt=""
+      loading="lazy"
+      decoding="async"
+    >
+  </div>
+{%- endif -%}

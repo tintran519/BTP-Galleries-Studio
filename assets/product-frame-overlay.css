@@ -1,0 +1,54 @@
+/**
+ * PNG frame overlay + inset artwork so the print sits in the frame opening (House of Spoils style).
+ */
+media-gallery[data-frame-option-position] .product__media-item {
+  position: relative;
+}
+
+/* Mat opening: shrink artwork so it does not extend past the frame PNG edges */
+media-gallery[data-frame-option-position].media-gallery--frame-inset {
+  --frame-art-inset: 11%;
+  --frame-mat-background: #f4f4f4;
+}
+
+media-gallery[data-frame-option-position].media-gallery--frame-inset
+  .product__media-item
+  .product-media-container.media-type-image
+  .product__media
+  img {
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: center;
+  padding: var(--frame-art-inset);
+  background: var(--frame-mat-background);
+}
+
+.product__frame-overlay-stack {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.product__frame-overlay-stack.is-hidden {
+  visibility: hidden;
+}
+
+/* Only the active gallery slide shows an overlay (variant JS still sets src on every image slide). */
+media-gallery[data-frame-option-position] .product__media-item:not(.is-active) .product__frame-overlay-stack {
+  visibility: hidden;
+}
+
+.product__frame-overlay-img {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: center center;
+}

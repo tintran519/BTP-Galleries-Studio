@@ -1,0 +1,196 @@
+/**
+ * CSS-only framed print preview (auto-enabled in Liquid when a product option name contains "frame").
+ * Uses :has() on <product-info> + checked radios OR selected <select> options — no JS.
+ *
+ * Expected frame values: White | Black | Wood | No Frame
+ * Size padding uses value prefixes: Small | Medium | Large
+ */
+
+.css-frame-preview media-gallery .product__media-item.is-active .product-media-container {
+  background: #f4f4f4;
+}
+
+.css-frame-preview media-gallery .product__media-item.is-active .product__modal-opener--image img,
+.css-frame-preview media-gallery .product__media-item.is-active .product__media img {
+  box-sizing: border-box;
+  display: block;
+  margin: 0 auto;
+  max-width: min(90%, 52rem);
+  width: 100%;
+  height: auto;
+  transition: padding 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+/* Size → mat opening */
+.css-frame-preview:has(variant-selects fieldset input[type='radio'][value^='Small']:checked)
+  media-gallery
+  .product__media-item.is-active
+  .product__modal-opener--image
+  img,
+.css-frame-preview:has(variant-selects fieldset input[type='radio'][value^='Small']:checked)
+  media-gallery
+  .product__media-item.is-active
+  .product__media
+  img,
+.css-frame-preview:has(variant-selects select option[value^='Small']:checked)
+  media-gallery
+  .product__media-item.is-active
+  .product__modal-opener--image
+  img,
+.css-frame-preview:has(variant-selects select option[value^='Small']:checked)
+  media-gallery
+  .product__media-item.is-active
+  .product__media
+  img {
+  padding: 10%;
+}
+
+.css-frame-preview:has(variant-selects fieldset input[type='radio'][value^='Medium']:checked)
+  media-gallery
+  .product__media-item.is-active
+  .product__modal-opener--image
+  img,
+.css-frame-preview:has(variant-selects fieldset input[type='radio'][value^='Medium']:checked)
+  media-gallery
+  .product__media-item.is-active
+  .product__media
+  img,
+.css-frame-preview:has(variant-selects select option[value^='Medium']:checked)
+  media-gallery
+  .product__media-item.is-active
+  .product__modal-opener--image
+  img,
+.css-frame-preview:has(variant-selects select option[value^='Medium']:checked)
+  media-gallery
+  .product__media-item.is-active
+  .product__media
+  img {
+  padding: 9%;
+}
+
+.css-frame-preview:has(variant-selects fieldset input[type='radio'][value^='Large']:checked)
+  media-gallery
+  .product__media-item.is-active
+  .product__modal-opener--image
+  img,
+.css-frame-preview:has(variant-selects fieldset input[type='radio'][value^='Large']:checked)
+  media-gallery
+  .product__media-item.is-active
+  .product__media
+  img,
+.css-frame-preview:has(variant-selects select option[value^='Large']:checked)
+  media-gallery
+  .product__media-item.is-active
+  .product__modal-opener--image
+  img,
+.css-frame-preview:has(variant-selects select option[value^='Large']:checked)
+  media-gallery
+  .product__media-item.is-active
+  .product__media
+  img {
+  padding: 8%;
+}
+
+/* Frame colors */
+.css-frame-preview:has(variant-selects fieldset input[type='radio'][value='White']:checked)
+  media-gallery
+  .product__media-item.is-active
+  .product__modal-opener--image
+  img,
+.css-frame-preview:has(variant-selects fieldset input[type='radio'][value='White']:checked)
+  media-gallery
+  .product__media-item.is-active
+  .product__media
+  img,
+.css-frame-preview:has(variant-selects select option[value='White']:checked)
+  media-gallery
+  .product__media-item.is-active
+  .product__modal-opener--image
+  img,
+.css-frame-preview:has(variant-selects select option[value='White']:checked)
+  media-gallery
+  .product__media-item.is-active
+  .product__media
+  img {
+  border: 10px solid #f6f6f6;
+  box-shadow: 0 14px 26px rgba(0, 0, 0, 0.18), 0 2px 6px rgba(0, 0, 0, 0.12);
+  background: #f8f8f8;
+}
+
+.css-frame-preview:has(variant-selects fieldset input[type='radio'][value='Black']:checked)
+  media-gallery
+  .product__media-item.is-active
+  .product__modal-opener--image
+  img,
+.css-frame-preview:has(variant-selects fieldset input[type='radio'][value='Black']:checked)
+  media-gallery
+  .product__media-item.is-active
+  .product__media
+  img,
+.css-frame-preview:has(variant-selects select option[value='Black']:checked)
+  media-gallery
+  .product__media-item.is-active
+  .product__modal-opener--image
+  img,
+.css-frame-preview:has(variant-selects select option[value='Black']:checked)
+  media-gallery
+  .product__media-item.is-active
+  .product__media
+  img {
+  border: 10px solid #191919;
+  box-shadow: 0 14px 26px rgba(0, 0, 0, 0.22), 0 2px 6px rgba(0, 0, 0, 0.16);
+  background: #f8f8f8;
+}
+
+.css-frame-preview:has(variant-selects fieldset input[type='radio'][value='Wood']:checked)
+  media-gallery
+  .product__media-item.is-active
+  .product__modal-opener--image
+  img,
+.css-frame-preview:has(variant-selects fieldset input[type='radio'][value='Wood']:checked)
+  media-gallery
+  .product__media-item.is-active
+  .product__media
+  img,
+.css-frame-preview:has(variant-selects select option[value='Wood']:checked)
+  media-gallery
+  .product__media-item.is-active
+  .product__modal-opener--image
+  img,
+.css-frame-preview:has(variant-selects select option[value='Wood']:checked)
+  media-gallery
+  .product__media-item.is-active
+  .product__media
+  img {
+  border: 10px solid #c39a6b;
+  box-shadow: 0 14px 26px rgba(0, 0, 0, 0.2), 0 2px 6px rgba(0, 0, 0, 0.14);
+  background: #f8f8f8;
+}
+
+/* No frame */
+.css-frame-preview:has(variant-selects fieldset input[type='radio'][value='No Frame']:checked)
+  media-gallery
+  .product__media-item.is-active
+  .product__modal-opener--image
+  img,
+.css-frame-preview:has(variant-selects fieldset input[type='radio'][value='No Frame']:checked)
+  media-gallery
+  .product__media-item.is-active
+  .product__media
+  img,
+.css-frame-preview:has(variant-selects select option[value='No Frame']:checked)
+  media-gallery
+  .product__media-item.is-active
+  .product__modal-opener--image
+  img,
+.css-frame-preview:has(variant-selects select option[value='No Frame']:checked)
+  media-gallery
+  .product__media-item.is-active
+  .product__media
+  img {
+  padding: 0 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  max-width: 100%;
+}
