@@ -18,21 +18,15 @@
     return fromArray != null && fromArray !== '' ? fromArray : null;
   };
 
-  const isNoFrameSelection = (value) => {
-    if (value == null || value === '') return false;
-    const s = String(value).trim().toLowerCase();
-    return s === 'none' || s.includes('no frame') || s.includes('without frame');
-  };
-
-  /** Tweak mat opening vs print size when a Size option exists (labels like "Small (12x18)"). */
+  /** Tweak print inset when a Size option exists (labels like "Small (12x18)"). */
   const insetPercentFromSizeLabel = (label) => {
-    if (!label) return 11;
+    if (!label) return 8;
     const s = String(label).toLowerCase();
-    if (s.includes('small') || s.includes('12x') || s.includes('12×')) return 12.5;
-    if (s.includes('medium') || s.includes('16x') || s.includes('16×')) return 11;
-    if (s.includes('large') || s.includes('24x') || s.includes('24×')) return 9.5;
-    if (s.includes('giant') || s.includes('collector') || s.includes('exhibition')) return 8.5;
-    return 11;
+    if (s.includes('small') || s.includes('12x') || s.includes('12×')) return 10;
+    if (s.includes('medium') || s.includes('16x') || s.includes('16×')) return 8.5;
+    if (s.includes('large') || s.includes('24x') || s.includes('24×')) return 7.5;
+    if (s.includes('giant') || s.includes('collector') || s.includes('exhibition')) return 7;
+    return 8;
   };
 
   const applySizeInset = (gallery, variant) => {
@@ -52,9 +46,8 @@
 
     const value = frameValueFromVariant(variant, optionPosition);
     const url = value != null ? urls[value] : null;
-    const noFrame = isNoFrameSelection(value);
 
-    const encapsulate = Boolean(url && value != null && !noFrame);
+    const encapsulate = Boolean(url && value != null);
     gallery.classList.toggle('media-gallery--frame-inset', encapsulate);
     if (encapsulate) {
       applySizeInset(gallery, variant);
@@ -72,7 +65,7 @@
         return;
       }
 
-      if (!url || noFrame) {
+      if (!url) {
         img.removeAttribute('src');
         stack.classList.add('is-hidden');
         return;

@@ -55,15 +55,10 @@
   assign product_frame_overlay_initial_src = ''
   assign product_size_option_position = nil
   assign initial_frame_encapsulate = false
+  assign initial_opt_value = ''
   if product_frame_overlay_option
     assign fr_opt_idx = product_frame_overlay_option.position | minus: 1
     assign initial_opt_value = product.selected_or_first_available_variant.options[fr_opt_idx]
-    if initial_opt_value != blank
-      assign ivd = initial_opt_value | downcase | strip
-      unless ivd == 'none' or ivd contains 'no frame' or ivd contains 'without frame'
-        assign initial_frame_encapsulate = true
-      endunless
-    endif
   endif
   unless product.has_only_default_variant
     for option in product.options_with_values
@@ -82,6 +77,7 @@
   {%- assign initial_overlay_file = initial_overlay_file | strip -%}
   {%- if initial_overlay_file != blank -%}
     {%- assign product_frame_overlay_initial_src = initial_overlay_file | asset_url -%}
+    {%- assign initial_frame_encapsulate = true -%}
   {%- endif -%}
   {{ 'product-frame-overlay.css' | asset_url | stylesheet_tag }}
   <script src="{{ 'product-frame-overlay.js' | asset_url }}" defer="defer"></script>

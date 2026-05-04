@@ -5,10 +5,13 @@ media-gallery[data-frame-option-position] .product__media-item {
   position: relative;
 }
 
-/* Mat opening: shrink artwork so it does not extend past the frame PNG edges */
+/*
+ * Pull the print inward so it sits in the frame PNG aperture.
+ * Background stays transparent — matting should come from your overlay assets, not a second ivory layer in CSS.
+ * Tune `--frame-art-inset` (or edit product-frame-overlay.js size map) until the photo meets the inner frame opening.
+ */
 media-gallery[data-frame-option-position].media-gallery--frame-inset {
-  --frame-art-inset: 11%;
-  --frame-mat-background: #f4f4f4;
+  --frame-art-inset: 8%;
 }
 
 media-gallery[data-frame-option-position].media-gallery--frame-inset
@@ -23,7 +26,7 @@ media-gallery[data-frame-option-position].media-gallery--frame-inset
   object-fit: contain;
   object-position: center;
   padding: var(--frame-art-inset);
-  background: var(--frame-mat-background);
+  background: transparent;
 }
 
 .product__frame-overlay-stack {
